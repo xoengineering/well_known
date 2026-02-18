@@ -40,6 +40,18 @@ module WellKnown
       raise FetchError, "HTTP request failed: #{e.message}"
     end
 
+    # Discover all well-known URLs that respond successfully on a domain
+    # @param domain [String] The domain to scan (e.g., "mastodon.social")
+    # @param suffixes [Array<String>] URI suffixes to try (default: all IANA-registered suffixes)
+    # @return [Hash{String => WellKnown::Response}] suffix => response for each successful fetch
+    def discover_all domain, suffixes: Registry.suffixes
+      suffixes.each_with_object({}) do |suffix, results|
+        results[suffix] = fetch domain, suffix
+      rescue FetchError
+        next
+      end
+    end
+
     # Build the well-known URL for a domain and suffix
     # @param domain [String] The domain (e.g., "mastodon.social")
     # @param suffix [String] The URI suffix (e.g., "nodeinfo")

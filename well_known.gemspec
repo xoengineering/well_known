@@ -24,6 +24,7 @@ Gem::Specification.new do |spec|
   spec.files = Dir.glob(
     %w[
       lib/**/*.rb
+      lib/**/*.yml
       CHANGELOG.md
       LICENSE.txt
       README.md

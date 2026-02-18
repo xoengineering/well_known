@@ -99,6 +99,57 @@ RSpec.describe WellKnown::Client do
     end
   end
 
+  describe '#discover_all' do
+    it 'returns responses for suffixes that respond successfully' do
+      stub_request(:get, 'https://example.com/.well-known/nodeinfo')
+        .to_return status: 200, body: '{"links":[]}', headers: { 'Content-Type' => 'application/json' }
+
+      stub_request(:get, 'https://example.com/.well-known/webfinger')
+        .to_return status: 404
+
+      stub_request(:get, %r{https://example\.com/\.well-known/(?!nodeinfo|webfinger)})
+        .to_return status: 404
+
+      results = client.discover_all 'example.com'
+
+      expect(results).to be_a Hash
+      expect(results).to have_key 'nodeinfo'
+      expect(results['nodeinfo']).to be_a WellKnown::Response
+      expect(results['nodeinfo'].status).to eq 200
+      expect(results).not_to have_key 'webfinger'
+    end
+
+    it 'returns an empty hash when no suffixes respond' do
+      stub_request(:get, %r{https://nothing\.example/\.well-known/})
+        .to_return status: 404
+
+      results = client.discover_all 'nothing.example'
+
+      expect(results).to eq({})
+    end
+
+    it 'skips suffixes that raise network errors' do
+      stub_request(:get, %r{https://down\.example/\.well-known/})
+        .to_raise HTTP::ConnectionError.new('Connection refused')
+
+      results = client.discover_all 'down.example'
+
+      expect(results).to eq({})
+    end
+
+    it 'accepts a custom list of suffixes' do
+      stub_request(:get, 'https://example.com/.well-known/nodeinfo')
+        .to_return status: 200, body: '{}'
+
+      stub_request(:get, 'https://example.com/.well-known/webfinger')
+        .to_return status: 200, body: '{}'
+
+      results = client.discover_all 'example.com', suffixes: %w[nodeinfo webfinger]
+
+      expect(results.keys).to contain_exactly 'nodeinfo', 'webfinger'
+    end
+  end
+
   describe 'initialization options' do
     it 'accepts custom timeout' do
       client = described_class.new timeout: 5
