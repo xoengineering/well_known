@@ -5,7 +5,7 @@ module WellKnown
   # https://www.iana.org/assignments/well-known-uris/well-known-uris.xhtml
   module Registry
     YAML_FILE = YAML.load_file File.expand_path 'registry.yml', __dir__
-    ENTRIES   = REGISTRY_YAML_FILE.transform_values { it.transform_keys &:to_sym }.freeze
+    ENTRIES   = YAML_FILE.transform_values { it.transform_keys(&:to_sym) }.freeze
 
     class << self
       # Check if a URI suffix is registered in the IANA registry

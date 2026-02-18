@@ -11,7 +11,7 @@ module WellKnown
     end
 
     def success?
-      status >= 200 && status < 300
+      (200...300).cover? status
     end
   end
 end
