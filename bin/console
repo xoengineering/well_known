@@ -6,4 +6,4 @@ require 'well_known'
 # with your gem easier.
 
 require 'irb'
-IRB.start(__FILE__)
+IRB.start __FILE__

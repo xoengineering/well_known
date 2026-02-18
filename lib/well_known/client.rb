@@ -45,8 +45,14 @@ module WellKnown
     # @param suffix [String] The URI suffix (e.g., "nodeinfo")
     # @return [String] The full URL
     def url_for domain, suffix
-      host = normalize_host domain
-      "https://#{host}#{WELL_KNOWN_PREFIX}#{suffix}"
+      domain = domain.delete_prefix 'https://'
+      domain = domain.delete_prefix 'http://'
+      domain = domain.chomp '/'
+
+      host = URI.parse("https://#{domain}").host
+      path = [WELL_KNOWN_PREFIX, suffix].join
+
+      URI::HTTPS.build(host: host, path: path).to_s
     end
 
     private
@@ -55,12 +61,6 @@ module WellKnown
       client = HTTP.timeout timeout
       client = client.follow if follow_redirects
       client
-    end
-
-    def normalize_host domain
-      domain = domain.sub(%r{\Ahttps?://}, '')
-      domain = domain.chomp('/')
-      URI.parse("https://#{domain}").host
     end
   end
 end
