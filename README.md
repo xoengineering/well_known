@@ -167,8 +167,8 @@ bundle exec rake
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at
-https://github.com/xoengineering/well_known.
+Bug reports and pull requests are welcome on GitHub at the
+https://github.com/xoengineering/well_known repo.
 
 ## License
 
