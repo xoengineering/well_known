@@ -83,7 +83,7 @@ client = WellKnown::Client.new follow_redirects: false
 #### Convenience Method
 
 ```ruby
-client = WellKnown.client
+client   = WellKnown.client
 response = client.fetch 'example.com', 'nodeinfo'
 ```
 
@@ -149,19 +149,19 @@ You can also run `bin/console` for an interactive prompt that will allow you to 
 
 ### Running Tests
 
-```sh
+```ruby
 bundle exec rspec
 ```
 
 ### Running RuboCop
 
-```sh
+```ruby
 bundle exec rubocop
 ```
 
 ### Running All Checks
 
-```sh
+```ruby
 bundle exec rake
 ```
 
