@@ -1,6 +1,6 @@
 # WellKnown
 
-A pure Ruby client for discovering and fetching
+A Ruby gem client for discovering and fetching
 [well-known URLs](https://www.iana.org/assignments/well-known-uris/well-known-uris.xhtml)
 (RFC 8615) from any domain.
 Includes the full IANA well-known URI registry.
@@ -22,13 +22,13 @@ gem 'well_known'
 
 And then execute:
 
-```sh
+```ruby
 bundle install
 ```
 
 Or install it yourself as:
 
-```sh
+```ruby
 gem install well_known
 ```
 
