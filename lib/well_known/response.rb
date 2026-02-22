@@ -1,7 +1,7 @@
 module WellKnown
   # Wraps an HTTP response from a well-known URL fetch
   class Response
-    attr_reader :body, :status, :content_type, :headers
+    attr_reader :body, :content_type, :headers, :status
 
     def initialize body:, status:, content_type: nil, headers: {}
       @body         = body
